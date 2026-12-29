@@ -1,0 +1,17 @@
+---
+import { site } from '@/config'
+import Page from '@/layouts/Page.astro'
+---
+
+<Page title="Contact" description="How to reach me.">
+  <h1 class="text-4xl font-semibold tracking-tight">Contact</h1>
+  <p class="mt-5 max-w-xl text-lg text-ink-soft">
+    Write to me about your project. Tell me what it is and when you need it.
+  </p>
+  <a
+    href={`mailto:${site.email}`}
+    class="mt-8 inline-block text-xl font-medium break-all text-accent underline underline-offset-4 sm:text-2xl"
+  >
+    {site.email}
+  </a>
+</Page>

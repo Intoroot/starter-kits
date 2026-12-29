@@ -1,0 +1,74 @@
+---
+import { site } from '@/config'
+import '@/styles/global.css'
+
+type Props = {
+  title?: string
+  description?: string
+  type?: 'website' | 'article'
+  hidden?: boolean
+}
+
+const { title, description = site.description, type = 'website', hidden = false } = Astro.props
+const fullTitle = title ? `${title} | ${site.name}` : site.name
+const address = new URL(Astro.url.pathname, Astro.site)
+const here = Astro.url.pathname
+---
+
+<!doctype html>
+<html lang={site.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={address} />
+    <meta property="og:site_name" content={site.name} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+  </head>
+  <body class="mx-auto flex min-h-dvh max-w-3xl flex-col px-5">
+    <a
+      href="#content"
+      class="sr-only rounded-lg bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Skip to content
+    </a>
+    <header class="flex flex-wrap items-center justify-between gap-x-6 py-5">
+      <a href="/" class="py-2 font-semibold">
+        {site.name}
+      </a>
+      <nav aria-label="Main" class="flex gap-5">
+        {site.menu.map((item) => (
+          <a
+            href={item.href}
+            aria-current={
+              here === item.href ? 'page' : here.startsWith(item.href) ? 'true' : undefined
+            }
+            class="py-2 text-ink-soft hover:text-ink aria-[current]:text-ink"
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <main id="content" class="flex-1 py-12 sm:py-20">
+      <slot />
+    </main>
+
+    <footer class="flex flex-wrap justify-between gap-3 border-t border-line py-6 text-sm">
+      <p class="text-ink-soft">
+        © {new Date().getFullYear()} {site.name}
+      </p>
+      <a href="/rss.xml" class="hover:underline">
+        RSS
+      </a>
+    </footer>
+  </body>
+</html>

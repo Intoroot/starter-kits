@@ -1,0 +1,26 @@
+---
+import PostList from '@/components/PostList.astro'
+import { site } from '@/config'
+import Page from '@/layouts/Page.astro'
+import { getPosts } from '@/posts'
+
+const posts = (await getPosts()).slice(0, 3)
+---
+
+<Page>
+  <h1 class="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+    Say what you do in one short line
+  </h1>
+  <p class="mt-5 max-w-xl text-lg text-ink-soft">{site.description}</p>
+  <a
+    href="/contact/"
+    class="mt-8 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-sm font-medium text-on-accent hover:opacity-90"
+  >
+    Contact me
+  </a>
+
+  <section class="mt-20">
+    <h2 class="mb-6 text-2xl font-semibold">Latest posts</h2>
+    <PostList posts={posts} />
+  </section>
+</Page>
